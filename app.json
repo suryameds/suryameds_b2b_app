@@ -1,26 +1,27 @@
 {
   "expo": {
-    "name": "suryameds_business_app",
-    "slug": "suryameds_business_app",
+    "name": "Surya Meds Business",
+    "slug": "suryameds-business",
     "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "suryamedsbusinessapp",
-    "userInterfaceStyle": "automatic",
+    "orientation": "default",
+    "icon": "./assets/brand/logo-square.png",
+    "scheme": "suryamedsbusiness",
+    "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/brand/logo-square.png",
+      "supportsTablet": true,
+      "bundleIdentifier": "in.suryameds.business"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#ffffff",
+        "foregroundImage": "./assets/brand/logo-square.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "in.suryameds.business"
     },
     "web": {
-      "output": "server",
+      "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -28,11 +29,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#ffffff",
+          "image": "./assets/brand/logo-square.png",
+          "imageWidth": 140
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,
