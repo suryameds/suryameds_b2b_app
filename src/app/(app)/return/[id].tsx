@@ -86,7 +86,7 @@ export default function ReturnDetail() {
         <SectionTitle>Return details</SectionTitle>
         <Fields>
           <Field label="Return number" value={ret.return_number} mono />
-          <Field label="ERP return ref" value={ret.erp_return_number} mono />
+          <Field label="Return reference" value={ret.erp_return_number} mono />
           <Field label="Order" value={ret.b2b_order_number} mono />
           <Field label="Invoice" value={ret.invoice_number} mono />
           <Field label="Reason" value={returnReasonLabel(ret.reason)} />
@@ -131,7 +131,7 @@ export default function ReturnDetail() {
           </>
         ) : (
           <AppText size="sm" tone="muted">
-            No credit note generated yet. Credit notes are issued by the ERP once the return is approved and received.
+            No credit note generated yet. The credit note is issued once the return is approved and received.
           </AppText>
         )}
       </Card>

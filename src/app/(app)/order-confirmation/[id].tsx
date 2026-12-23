@@ -72,7 +72,7 @@ export default function OrderConfirmation() {
         <Fields>
           <Field label="Order date" value={formatDateTime(order.created_at)} />
           <Field label="Order amount (est.)" value={formatMoney(Number(order.order_total), order.currency)} />
-          <Field label="ERP order reference" value={order.erp_order_number} mono />
+          <Field label="Sales order number" value={order.erp_order_number} mono />
           <Field label="Customer PO" value={order.customer_po_number} mono />
           <Field label="Payment terms" value={order.payment_terms} />
           <Field label="Items" value={`${items.length} product${items.length === 1 ? '' : 's'}`} />

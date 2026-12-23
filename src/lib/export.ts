@@ -341,7 +341,7 @@ function orderRows(d: NonNullable<OrderDetail>) {
   });
   const info: [string, string][] = [
     ['Order number', o.b2b_order_number],
-    ['ERP order number', o.erp_order_number ?? '—'],
+    ['Sales order number', o.erp_order_number ?? '—'],
     ['Placed on', formatDateTime(o.created_at)],
     ['Customer PO', o.customer_po_number ?? '—'],
     ['Order status', statusLabel(o.customer_status)],

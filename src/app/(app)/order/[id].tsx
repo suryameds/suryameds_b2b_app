@@ -202,7 +202,7 @@ export default function OrderDetail() {
       />
       <AppText size="sm" tone="muted">
         Placed {formatDateTime(order.created_at)}
-        {order.erp_order_number ? ` · ERP ${order.erp_order_number}` : ""}
+        {order.erp_order_number ? ` · Sales order ${order.erp_order_number}` : ""}
       </AppText>
       <ExportSheet
         visible={exportOpen}
@@ -256,7 +256,7 @@ export default function OrderDetail() {
         )}
       </ActionRow>
       {order.is_mock && (
-        <Notice tone="warning">Mock ERP order (development).</Notice>
+        <Notice tone="warning">This is a test order, not a real one.</Notice>
       )}
       {syncUnavailable && (
         <Notice tone="warning">
@@ -276,7 +276,7 @@ export default function OrderDetail() {
       <Section title="Summary">
         <Fields>
           <Field label="B2B order number" value={order.b2b_order_number} mono />
-          <Field label="ERP order number" value={order.erp_order_number} mono />
+          <Field label="Sales order number" value={order.erp_order_number} mono />
           <Field label="Customer PO" value={order.customer_po_number} mono />
           <Field label="Payment terms" value={order.payment_terms} />
           <Field
@@ -458,8 +458,8 @@ export default function OrderDetail() {
         {invoices.length === 0 ? (
           <View style={{ gap: space.sm }}>
             <AppText size="sm" tone="muted">
-              No ERP invoice yet. You can view the GST invoice (proforma until
-              the ERP issues it).
+              The tax invoice is not ready yet. You can view a proforma
+              invoice for now.
             </AppText>
             <Button
               small

@@ -3,7 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { TextInput, View } from 'react-native';
 
-import { AppText, Button, BusyOverlay, Card, LoadingState, Notice, QuantityInput, Screen, Select, TextField, DONE_BAR_ID } from '@/components/ui';
+import { AppText, Button, BusyOverlay, Card, LoadingState, QuantityInput, Screen, Select, TextField, DONE_BAR_ID } from '@/components/ui';
 import { api } from '@/lib/api';
 import { pickAndUpload } from '@/lib/files';
 import { formatDate, RETURN_REASONS } from '@/lib/format';
@@ -109,9 +109,6 @@ export default function NewReturn() {
         {detail.data && detail.data.dispatches.length > 0 && (
           <Select label="Dispatch (optional)" value={dispatchId} options={detail.data.dispatches.map((d) => ({ value: d.id, label: d.dispatch_number }))} onChange={setDispatchChoice} />
         )}
-        {detail.data && detail.data.invoices.length === 0 && (
-          <Notice tone="warning">This order has no tax invoice yet. Returns can be requested once the invoice is issued.</Notice>
-        )}
       </Card>
 
       {elig.data && (
@@ -172,9 +169,9 @@ export default function NewReturn() {
           />
         </View>
         <AppText size="xs" tone="muted">
-          Submitting creates a return request for ERP compliance review. Stock and credit notes are issued only after ERP approval.
+          Our team will review your return. Once it is approved, you will get a credit note.
         </AppText>
-        <Button title={submit.isPending ? 'Submitting return request…' : 'Submit return request'} loading={submit.isPending} disabled={!orderId || !invoiceId} onPress={() => submit.mutate()} />
+        <Button title={submit.isPending ? 'Submitting return request…' : 'Submit return request'} loading={submit.isPending} disabled={!orderId || !Object.values(qty).some((n) => n > 0)} onPress={() => submit.mutate()} />
       </Card>
     </Screen>
   );

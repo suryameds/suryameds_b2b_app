@@ -99,7 +99,7 @@ export default function Orders() {
       <SearchBar
         value={qInput}
         onChangeText={setQInput}
-        placeholder="Search order, ERP or PO number"
+        placeholder="Search order, sales order or PO number"
       />
       {isPhone && (
         <Row>
@@ -217,7 +217,7 @@ export default function Orders() {
                         </AppText>
                         {(o.erp_order_number || o.customer_po_number) && (
                           <AppText size="xs" tone="muted" numberOfLines={1}>
-                            {[o.erp_order_number && `ERP ${o.erp_order_number}`, o.customer_po_number && `PO ${o.customer_po_number}`].filter(Boolean).join(" · ")}
+                            {[o.erp_order_number && `SO ${o.erp_order_number}`, o.customer_po_number && `PO ${o.customer_po_number}`].filter(Boolean).join(" · ")}
                           </AppText>
                         )}
                       </View>

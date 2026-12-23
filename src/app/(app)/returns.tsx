@@ -36,7 +36,7 @@ export default function Returns() {
       <AppText size="sm" tone="muted">
         Submit return requests for your orders and track credit adjustments
       </AppText>
-      <SearchBar value={qInput} onChangeText={setQInput} placeholder="Search return number or ERP return #" />
+      <SearchBar value={qInput} onChangeText={setQInput} placeholder="Search return number" />
       <Select
         label="Status"
         value={status || '__all'}
